@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+
+
+{% block content %}   
+
+
+ <!-- Main Content -->
+    <main class="container mx-auto px-4 py-8">
+        <!-- Featured Post -->
+        <div class="mb-12">
+            <div class="bg-white rounded-xl shadow-md overflow-hidden hover:shadow-lg transition-shadow duration-300">
+                <div class="md:flex">
+                    <div class="md:flex-shrink-0 md:w-1/2">
+                        <img class="h-64 w-full md:h-full object-cover" src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?ixlib=rb-1.2.1&ixid=MnwxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8&auto=format&fit=crop&w=1470&q=80" alt="Featured post">
+                    </div>
+                    <div class="p-8">
+                        <div class="uppercase tracking-wide text-sm text-indigo-600 font-semibold mb-1">Featured</div>
+                        <h2 class="text-2xl md:text-3xl font-bold text-gray-900 mb-3">The Future of Responsive Design</h2>
+                        <p class="mt-2 text-gray-600 mb-4">Exploring how modern CSS frameworks and components are shaping the way we build responsive interfaces in 2024 and beyond.</p>
+                        <div class="flex items-center mt-4">
+                            <img class="h-10 w-10 rounded-full" src="https://randomuser.me/api/portraits/women/24.jpg" alt="Author">
+                            <div class="ml-3">
+                                <p class="text-sm font-medium text-gray-900">{{user.username}}</p>
+                                <p class="text-sm text-gray-500">May 15, 2024 · 8 min read</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Blog Posts Grid -->
+        <div id="blog-posts" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+          {% for myblog in myblog %}
+            <!-- Post 1 -->
+            <div class="blog-card bg-white rounded-xl shadow-md overflow-hidden transition-all duration-300">
+                <img class="w-full h-48 object-cover" src="{{myblog.image.url}}" alt="Post image">
+                <div class="p-6">
+                    <div class="flex items-center mb-2">
+                        <span class="bg-indigo-100 text-indigo-800 text-xs font-semibold px-2.5 py-0.5 rounded">Design</span>
+                        <span class="mx-2">•</span>
+                        <span class="text-gray-500 text-xs">{{myblog.timetoread}} min read</span>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">{{myblog.title}}</h3>
+                    <a href="{% url 'fullgist' myblog.id %}" class="btn btn-primary">Read More</a>
+                    <p class="text-gray-600 mb-4">How removing clutter can lead to better user experiences and increased conversions in your digital products.</p>
+                    <div class="flex items-center">
+                        <img class="h-8 w-8 rounded-full" src="https://randomuser.me/api/portraits/men/32.jpg" alt="Author">
+                        <div class="ml-2">
+                            <p class="text-sm font-medium text-gray-900">{{user.username}}</p>
+                            <p class="text-xs text-gray-500">{{myblog.date}}</p>
+                            <a href="{% url  'fullgist' myblog.id %}" class="btn btn-primary">Read more</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+          {% endfor %}
+
+
+          {% endblock %}
+            
+
+        <!-- Load More Button -->
+        <div class="mt-12 text-center">
+            <button id="load-more" class="px-6 py-2.5 bg-indigo-600 text-white font-medium rounded-lg hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-offset-2 transition-colors">
+                Load More Articles
+            </button>
+        </div>
+    </main>
